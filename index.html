@@ -1,138 +1,90 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elite FX | أغاني الترند</title>
+<title>ELITE FX | أغاني عربي</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#0a0a0a;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:90px}
-header{padding:22px 16px 10px;text-align:center;background:linear-gradient(180deg,#2a0000,#0a0a0a)}
-h1{margin:0;font-size:26px;color:#ff1e2d;letter-spacing:1px}
-header p{margin:6px 0 0;color:#bbb;font-size:14px}
-.bar{display:flex;gap:8px;padding:12px 14px;position:sticky;top:0;background:#0a0a0aee;z-index:5}
-.bar input,.bar select{background:#161616;border:1px solid #333;color:#fff;border-radius:12px;padding:11px;font-size:15px;font-family:inherit}
-.bar input{flex:1;min-width:0}
-.tabs{display:flex;gap:8px;padding:0 14px 8px}
-.tabs button{flex:1;background:#161616;color:#ccc;border:1px solid #333;border-radius:20px;padding:9px;font-family:inherit;font-size:14px}
-.tabs button.on{background:#e50914;border-color:#e50914;color:#fff}
-.item{display:flex;gap:12px;align-items:center;margin:8px 14px;padding:10px;background:#151515;border:1px solid #262626;border-radius:16px}
-.item.playing{border-color:#ff1e2d;box-shadow:0 0 12px #ff1e2d55}
-.num{width:26px;text-align:center;color:#ff1e2d;font-weight:700}
-.cov{position:relative;width:64px;height:64px;flex:none}
-.cov img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#222}
-.cov button{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;border:0;background:#e50914cc;color:#fff;font-size:15px}
-.info{flex:1;min-width:0}
-.t{font-weight:700;font-size:15px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;direction:auto;text-align:start}
-.a{color:#aaa;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:auto;text-align:start}
-.links{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.links a{font-size:12px;color:#fff;text-decoration:none;background:#262626;border-radius:8px;padding:4px 8px}
-.links a.tt{background:#000;border:1px solid #ff1e2d}
-.msg{text-align:center;color:#999;padding:30px 14px}
-footer{text-align:center;color:#777;font-size:12px;padding:20px 20px}
-#player{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:2px solid #e50914;padding:10px 14px;display:none;align-items:center;gap:10px}
-#player .pt{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:auto;text-align:start}
-#prog{height:3px;background:#e50914;position:absolute;top:-2px;right:0;width:0}
-#player button{background:#e50914;border:0;color:#fff;border-radius:50%;width:38px;height:38px;font-size:16px}
-</style>
-</head>
-<body>
-<header>
-<h1>🎵 ELITE FX</h1>
-<p>أغاني الترند · اسمع وافتح الأغنية على المنصات</p>
-</header>
-<div class="bar">
-<input id="q" type="search" placeholder="ابحث عن أغنية أو فنان" enterkeyhint="search">
-<select id="c">
-<option value="eg">🇪🇬 مصر</option>
-<option value="sa">🇸🇦 السعودية</option>
-<option value="ae">🇦🇪 الإمارات</option>
-<option value="ma">🇲🇦 المغرب</option>
-<option value="us">🇺🇸 أمريكا</option>
-<option value="gb">🇬🇧 بريطانيا</option>
-</select>
-</div>
-<div class="tabs"><button id="b1" class="on">🔥 الأكثر استماعًا</button><button id="b2">🎧 مجاني كامل</button></div>
-<div id="list"><div class="msg">جاري التحميل...</div></div>
-<footer>المصادر: Apple Music وDeezer (معاينة 30 ثانية) وAudius (أغاني مستقلين كاملة ومجانية). الأغاني الكاملة المحمية على المنصات الرسمية.</footer>
-<div id="player"><div id="prog"></div><button id="pp">⏸</button><div class="pt" id="pt"></div></div>
-<audio id="au"></audio>
+header{padding:16px;text-align:center;background:linear-gradient(180deg,#b00010,#0a0a0a)}
+h1{margin:0;font-size:22px;letter-spacing:1px}h1 span{color:#ff1f33}
+header p{margin:4px 0 0;font-size:13px;opacity:.8}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px;position:sticky;top:0;background:#0a0a0a;z-index:5}
+.tab{flex:none;padding:8px 14px;border-radius:20px;background:#1c1c1c;color:#ddd;border:1px solid #333;font-size:14px}
+.tab.on{background:#e50914;color:#fff;border-color:#e50914}
+.bar{display:flex;gap:6px;padding:0 10px 8px}
+.bar input,.bar select{flex:1;padding:10px;border-radius:10px;border:1px solid #333;background:#161616;color:#fff;font-size:15px}
+.bar button{padding:10px 14px;border:0;border-radius:10px;background:#e50914;color:#fff;font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:4px 10px 10px}
+.chip{padding:7px 12px;border-radius:16px;background:#1c1c1c;border:1px solid #e5091466;color:#fff;font-size:13px}
+.song{display:flex;align-items:center;gap:10px;margin:0 10px 8px;padding:8px;background:#141414;border:1px solid #262626;border-radius:12px}
+.song img{width:54px;height:54px;border-radius:8px;object-fit:cover;background:#222;flex:none}
+.info{flex:1;min-width:0}.t{font-size:15px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.a{font-size:12px;opacity:.7;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:6px;background:#e5091433;color:#ff6b77;margin-top:3px}
+.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#e50914;color:#fff;font-size:18px}
+.links{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.links a{font-size:11px;color:#fff;background:#262626;border-radius:6px;padding:3px 7px;text-decoration:none}
+.msg{padding:20px;text-align:center;opacity:.7;font-size:14px}
+.note{margin:0 10px 10px;padding:8px 10px;font-size:12px;background:#1a1a1a;border-right:3px solid #e50914;border-radius:6px;opacity:.9}
+.site{display:block;margin:0 10px 8px;padding:12px;background:#141414;border:1px solid #262626;border-radius:12px;color:#fff;text-decoration:none}
+.site b{font-size:16px}.site small{display:block;opacity:.65;margin-top:3px}
+.sbtns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.sbtns a{font-size:12px;background:#e50914;color:#fff;padding:5px 10px;border-radius:8px;text-decoration:none}
+#player{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:2px solid #e50914;padding:8px 12px;display:none;z-index:9}
+#player .n{font-size:13px;margin-bottom:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#player audio{width:100%;height:36px}
+</style></head><body>
+<header><h1>ELITE <span>FX</span> 🎵</h1><p>أغاني عربي بس، من مصادر مجانية</p></header>
+<div class="tabs" id="tabs"></div>
+<div id="ctl"></div><div id="out"></div>
+<div id="player"><div class="n" id="pn"></div><audio id="au" controls></audio></div>
 <script>
-var au=document.getElementById('au'),list=document.getElementById('list'),cur=null;
-function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function row(s,i){
- var q=encodeURIComponent(s.title+' '+s.artist);
- return '<div class="item" data-i="'+i+'"><div class="num">'+(i+1)+'</div><div class="cov"><img loading="lazy" src="'+esc(s.img)+'" alt=""><button data-p="'+i+'">▶</button></div><div class="info"><div class="t">'+esc(s.title)+'</div><div class="a">'+esc(s.artist)+' · <span style="color:#ff1e2d">'+esc(s.tag)+'</span></div><div class="links">'+
- (s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">فتح الأغنية</a>':'')+
- '<a href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener">YouTube</a>'+
- '<a href="https://open.spotify.com/search/'+q+'" target="_blank" rel="noopener">Spotify</a>'+
- '<a class="tt" href="https://www.tiktok.com/search?q='+q+'" target="_blank" rel="noopener">TikTok</a></div></div></div>';
-}
-var songs=[],mode=1;
-function render(arr){songs=arr;list.innerHTML=arr.length?arr.map(row).join(''):'<div class="msg">مفيش نتائج</div>'}
-function err(){list.innerHTML='<div class="msg">كل المصادر مش بتفتح دلوقتي. تأكد من النت وجرب تاني.</div>'}
-function big(u){return (u||'').replace(/\/\d+x\d+bb\.(png|jpg)$/,'/200x200bb.jpg')}
-function jsonp(url,ms){return new Promise(function(ok,no){
- var n='cb'+Math.random().toString(36).slice(2),sc=document.createElement('script'),t=setTimeout(function(){fin();no('t')},ms||8000);
- function fin(){clearTimeout(t);delete window[n];sc.remove()}
- window[n]=function(d){fin();ok(d)};sc.onerror=function(){fin();no('e')};
- sc.src=url+(url.indexOf('?')>0?'&':'?')+'output=jsonp&callback='+n;document.head.appendChild(sc)})}
-function jget(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
-var C=function(){return document.getElementById('c').value};
-var SRC={
- apple:function(){return jsonp('https://itunes.apple.com/'+C()+'/rss/topsongs/limit=50/json').then(function(d){
-  var e=d.feed.entry;if(!e||!e.length)throw 0;
-  return e.map(function(x){var ls=[].concat(x.link||[]),pv=ls.filter(function(l){return l.attributes&&l.attributes.rel==='enclosure'})[0],al=ls.filter(function(l){return l.attributes&&l.attributes.rel==='alternate'})[0],im=x['im:image']||[];
-   return{title:x['im:name'].label,artist:x['im:artist'].label,img:big(im.length?im[im.length-1].label:''),prev:pv?pv.attributes.href:'',url:al?al.attributes.href:'',tag:'Apple 30s'}})})},
- appleS:function(t){return jsonp('https://itunes.apple.com/search?term='+encodeURIComponent(t)+'&country='+C()+'&media=music&entity=song&limit=20').then(function(d){
-  return d.results.map(function(x){return{title:x.trackName,artist:x.artistName,img:big(x.artworkUrl100),prev:x.previewUrl,url:x.trackViewUrl,tag:'Apple 30s'}})})},
- deezer:function(){return jsonp('https://api.deezer.com/chart/0/tracks?limit=50').then(dz)},
- deezerS:function(t){return jsonp('https://api.deezer.com/search?limit=20&q='+encodeURIComponent(t)).then(dz)},
- audius:function(){return jget('https://api.audius.co/v1/tracks/trending?app_name=elitefx&limit=50').then(au2)},
- audiusS:function(t){return jget('https://api.audius.co/v1/tracks/search?app_name=elitefx&limit=20&query='+encodeURIComponent(t)).then(au2)}
+const $=s=>document.querySelector(s), AR=/[\u0600-\u06FF]/;
+// قايمة فنانين عرب (بالإنجليزي والعربي) لفلترة الأغاني
+const ARTISTS=["Amr Diab","عمرو دياب","Tamer Hosny","تامر حسني","Mohamed Hamaki","محمد حماقي","Hamaki","Wegz","ويجز","Marwan Pablo","مروان بابلو","Marwan Moussa","مروان موسى","Mohamed Ramadan","محمد رمضان","Sherine","شيرين","Ahmed Saad","أحمد سعد","Ahmed Mekky","Bahaa Sultan","بهاء سلطان","Amal Maher","أمال ماهر","Nancy Ajram","نانسي عجرم","Elissa","إليسا","Fairuz","فيروز","Umm Kulthum","Oum Kalthoum","أم كلثوم","Abdel Halim","عبد الحليم","Mohamed Mounir","محمد منير","Hossam Habib","حسام حبيب","Ruby","روبي","Angham","أنغام","Assala","أصالة","Kazem","كاظم الساهر","Najwa Karam","نجوى كرم","Wael Kfoury","وائل كفوري","Majid Al Mohandis","ماجد المهندس","Rashed Al Majed","راشد الماجد","Mohammed Abdu","محمد عبده","Abdulmajeed","Hussain Al Jassmi","حسين الجسمي","Balqees","بلقيس","Mohamed Fouad","محمد فؤاد","Hisham Abbas","هشام عباس","Saad Lamjarred","سعد لمجرد","Douzi","Cheb Khaled","Khaled","Cheb Mami","Mohamed Assaf","محمد عساف","Ahmed Kamel","Ramy Sabry","Ramy Gamal","رامي جمال","Zap Tharwat","Lege-Cy","Hatembas","HatemBas","ISSA NOX","Issa Nox","Abyusif","أبيوسف","Afroto","Moscow","Double Zuksh","Ahmed Shiba","Shehab","Hassan Shakosh","حسن شاكوش","Omar Kamal","عمر كمال","Oka w Ortega","Ortega","Mostafa Atef","Mahmoud El Esseily","Ali El Haggar","Karim Mohsen","Samira Said","سميرة سعيد","Latifa","لطيفة","Diana Haddad","ديانا حداد","Ragheb Alama","راغب علامة","Melhem Zein","Kadim Al Sahir","Nassif Zeytoun","Nawal El Zoghbi","نوال الزغبي","Yara","Carole Samaha","Haifa Wehbe","هيفاء وهبي","Ahlam","Mohamed Salah","Ibrahim Al Hakami","Eyad","Joe Ashkar","Cairokee","كايروكي","Sharmoofers","شارموفرز","Massar Egbari","Hamza Namira","Sami Yusuf","Maher Zain","ماهر زين","Mishary","Tul8te","TUL8TE","Ahmed Saad","Mahmoud Al Leithy","Ahmed Fahmy","Sary Hany","Hoda","Samo Zaen","Zaen","Fares Karam","Assi","Mohammed Hamaki","El Joker","Abo El Anwar","Abdel Basset Hamouda","Reda El Bahrawy","Mostafa Kamel","Ahmed Adaweyah","Hakim","حكيم","Ali Hassan","Shaaban Abdel Rehim","شعبان عبد الرحيم","Eslam Kabonga","Madfoon","Rahma Riad","Haitham Shaker","Mohamed Tarek","Elsen Pro","Abdelfattah Grini","Tamer Ashour","Ramy Ayach","رامي عياش","Yousra","Moustafa Amar","Ehab Tawfik"];
+const ARLOW=ARTISTS.map(a=>a.toLowerCase());
+function isArab(t){const s=(t.title+' '+t.artist+' '+(t.album||'')).toLowerCase();if(AR.test(s))return true;const a=(t.artist||'').toLowerCase();return ARLOW.some(x=>a.includes(x))}
+// JSONP
+let jc=0;function jsonp(url,param){return new Promise((res,rej)=>{const n='cb'+(++jc)+Date.now();const s=document.createElement('script');const to=setTimeout(()=>{cleanup();rej('timeout')},12000);function cleanup(){clearTimeout(to);delete window[n];s.remove()}window[n]=d=>{cleanup();res(d)};s.onerror=()=>{cleanup();rej('err')};s.src=url+(url.includes('?')?'&':'?')+param+'='+n;document.head.appendChild(s)})}
+const AUD='https://api.audius.co/v1';
+const enc=encodeURIComponent;
+// جلب
+async function apple(url){const d=await jsonp(url,'callback');return d}
+async function appleChart(cc){const d=await jsonp(`https://itunes.apple.com/${cc}/rss/topsongs/limit=100/json`,'callback');return (d.feed.entry||[]).map(e=>{const l=e.link.find?e.link.find(x=>x.attributes&&x.attributes.type&&x.attributes.type.startsWith('audio')):null;return{title:e['im:name'].label,artist:e['im:artist'].label,cover:(e['im:image'][2]||e['im:image'][0]).label,url:l?l.attributes.href:null,page:e.id.label,src:'Apple'}})}
+async function appleSearch(q){const d=await jsonp(`https://itunes.apple.com/search?term=${enc(q)}&country=eg&media=music&entity=song&limit=50`,'callback');return d.results.map(r=>({title:r.trackName,artist:r.artistName,album:r.collectionName,cover:(r.artworkUrl100||'').replace('100x100','200x200'),url:r.previewUrl,page:r.trackViewUrl,src:'Apple'}))}
+async function deezerSearch(q,n=50){const d=await jsonp(`https://api.deezer.com/search?q=${enc(q)}&limit=${n}&output=jsonp`,'callback');return (d.data||[]).map(r=>({title:r.title,artist:r.artist.name,album:r.album.title,cover:r.album.cover_medium,url:r.preview,page:r.link,src:'Deezer'}))}
+async function deezerPlaylist(id){const d=await jsonp(`https://api.deezer.com/playlist/${id}?output=jsonp`,'callback');return (d.tracks.data||[]).map(r=>({title:r.title,artist:r.artist.name,album:r.album.title,cover:r.album.cover_medium,url:r.preview,page:r.link,src:'Deezer'}))}
+async function audius(path){const r=await fetch(`${AUD}${path}${path.includes('?')?'&':'?'}app_name=elitefx`);const j=await r.json();return (j.data||[]).map(t=>({title:t.title,artist:t.user.name,cover:(t.artwork||{})['150x150']||'',url:`${AUD}/tracks/${t.id}/stream?app_name=elitefx`,page:'https://audius.co'+t.permalink,src:'Audius',full:true}))}
+async function archive(q){const u=`https://archive.org/advancedsearch.php?q=${enc('('+q+') AND mediatype:audio')}&fl[]=identifier&fl[]=title&fl[]=creator&rows=40&sort[]=downloads+desc&output=json`;const r=await fetch(u);const j=await r.json();return j.response.docs.map(d=>({id:d.identifier,title:d.title||d.identifier,artist:d.creator?[].concat(d.creator).join(', '):'أرشيف الإنترنت',cover:`https://archive.org/services/img/${d.identifier}`,page:'https://archive.org/details/'+d.identifier,src:'Archive',archive:true,full:true}))}
+// عرض
+let QUEUE=[];
+function links(t){const q=enc(t.title+' '+t.artist);return `<div class="links">${t.page?`<a href="${t.page}" target="_blank">فتح</a>`:''}<a href="https://www.youtube.com/results?search_query=${q}" target="_blank">YouTube</a><a href="https://open.spotify.com/search/${q}" target="_blank">Spotify</a><a href="https://www.tiktok.com/search?q=${q}" target="_blank">TikTok</a></div>`}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(list,empty){QUEUE=list;if(!list.length){$('#out').innerHTML=`<div class="msg">${empty||'مفيش نتائج عربي'}</div>`;return}
+$('#out').innerHTML=list.map((t,i)=>`<div class="song"><img loading="lazy" src="${esc(t.cover)}" alt=""><div class="info"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div><span class="tag">${t.full?'كامل':'30 ثانية'} · ${t.src}</span>${links(t)}</div><button class="play" onclick="playIdx(${i})">▶</button></div>`).join('')}
+async function playIdx(i){const t=QUEUE[i];let url=t.url;const au=$('#au');$('#player').style.display='block';$('#pn').textContent='⏳ '+t.title;
+if(t.archive&&!url){try{const m=await (await fetch('https://archive.org/metadata/'+t.id)).json();const f=(m.files||[]).find(x=>/mp3$/i.test(x.name)||/MP3/.test(x.format||''));if(!f){$('#pn').textContent='مفيش ملف صوت في العنصر ده';return}url=`https://archive.org/download/${t.id}/${enc(f.name)}`;t.url=url}catch(e){$('#pn').textContent='فشل التحميل';return}}
+if(!url){$('#pn').textContent='مفيش مقطع صوت للأغنية دي، استخدم الأزرار';return}
+au.src=url;au.play().then(()=>{$('#pn').textContent='🎵 '+t.title+' - '+t.artist}).catch(()=>{$('#pn').textContent=t.title+' (اضغط تشغيل)'});au.onended=()=>{if(QUEUE[i+1])playIdx(i+1)}}
+function dedupe(a){const s=new Set();return a.filter(t=>{const k=(t.title+t.artist).toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');if(s.has(k))return false;s.add(k);return true})}
+const TABS=[['trend','🔥 الترند العربي'],['art','🎤 فنانين'],['free','🆓 مجاني كامل'],['arch','📚 أرشيف'],['find','🔎 بحث'],['sites','🌐 مواقع']];
+$('#tabs').innerHTML=TABS.map(([k,n])=>`<div class="tab" id="t_${k}" onclick="go('${k}')">${n}</div>`).join('');
+const CT={EG:'مصر',SA:'السعودية',AE:'الإمارات',MA:'المغرب',DZ:'الجزائر',KW:'الكويت',JO:'الأردن',IQ:'العراق'};
+async function go(k){document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));$('#t_'+k).classList.add('on');$('#out').innerHTML='<div class="msg">⏳ تحميل...</div>';$('#ctl').innerHTML='';V[k]()}
+const V={
+async trend(){$('#ctl').innerHTML=`<div class="bar"><select id="cc" onchange="V.trendLoad()">${Object.entries(CT).map(([c,n])=>`<option value="${c.toLowerCase()}">${n}</option>`).join('')}</select></div><div class="note">بنعرض الأغاني العربي بس من ترند Apple وDeezer، والأغاني الأجنبي بتتشال. المقطع 30 ثانية.</div>`;V.trendLoad()},
+async trendLoad(){$('#out').innerHTML='<div class="msg">⏳ تحميل...</div>';const cc=$('#cc').value;let all=[];const jobs=[appleChart(cc)];if(cc==='eg')jobs.push(deezerPlaylist(1362501615));const rs=await Promise.allSettled(jobs);rs.forEach(r=>{if(r.status==='fulfilled')all=all.concat(r.value)});render(dedupe(all.filter(isArab)),all.length?'مفيش أغاني عربي في الترند ده دلوقتي':'المصدر مش بيرد دلوقتي، جرب تاني')},
+async art(){const top=["Amr Diab","Tamer Hosny","Mohamed Hamaki","Wegz","Marwan Pablo","Mohamed Ramadan","Sherine","Ahmed Saad","Bahaa Sultan","Amal Maher","Nancy Ajram","Elissa","Fairuz","Umm Kulthum","Hassan Shakosh","Omar Kamal","Ruby","Angham","Assala","Kazem Al Saher","Najwa Karam","Wael Kfoury","Majid Al Mohandis","Rashed Al Majed","Hussain Al Jassmi","Saad Lamjarred","Mohamed Mounir","Cairokee","Maher Zain","Haifa Wehbe"];
+$('#ctl').innerHTML=`<div class="note">اضغط على فنان تشوف أشهر أغانيه (Deezer، مقطع 30 ثانية).</div><div class="chips">${top.map(a=>`<span class="chip" onclick="V.artist('${a}')">${a}</span>`).join('')}</div>`;$('#out').innerHTML='<div class="msg">اختار فنان من فوق 👆</div>'},
+async artist(a){$('#out').innerHTML='<div class="msg">⏳ تحميل...</div>';try{const l=await deezerSearch(`artist:"${a}"`,40);render(dedupe(l.filter(t=>t.artist.toLowerCase().includes(a.split(' ')[0].toLowerCase()))),'مفيش نتائج')}catch(e){$('#out').innerHTML='<div class="msg">المصدر مش بيرد دلوقتي</div>'}},
+async free(){$('#ctl').innerHTML=`<div class="note">Audius: فنانين مستقلين، الأغاني كاملة وبتشتغل مجانًا. بنعرض العربي بس (اللي عنوانه أو اسم الفنان بالعربي).</div>`;try{const qs=['مهرجان','شعبي','عربي','اغاني','راب مصري','حب'];const rs=await Promise.allSettled(qs.map(q=>audius(`/tracks/search?query=${enc(q)}&limit=25`)));let all=[];rs.forEach(r=>{if(r.status==='fulfilled')all=all.concat(r.value)});render(dedupe(all.filter(t=>AR.test(t.title+t.artist))),'Audius مش بيرد دلوقتي')}catch(e){render([],'Audius مش بيرد دلوقتي')}},
+async arch(){$('#ctl').innerHTML=`<div class="note">Internet Archive: ملفات صوتية عربي رفعها مستخدمين (قرآن، أناشيد، حفلات قديمة). كاملة، بس مش كلها أغاني حديثة.</div><div class="chips">${['أغاني','أناشيد','قرآن','موسيقى عربية','طرب','أم كلثوم','عبد الحليم'].map(q=>`<span class="chip" onclick="V.archq('${q}')">${q}</span>`).join('')}</div>`;V.archq('أغاني')},
+async archq(q){$('#out').innerHTML='<div class="msg">⏳ تحميل...</div>';try{render(await archive(q),'مفيش نتائج')}catch(e){render([],'Internet Archive مش بيرد دلوقتي')}},
+async find(){$('#ctl').innerHTML=`<div class="bar"><input id="q" placeholder="ابحث باسم فنان أو أغنية..." enterkeyhint="search" onkeydown="if(event.key==='Enter')V.doFind()"><button onclick="V.doFind()">بحث</button></div><div class="note">البحث في Apple وDeezer وAudius وأرشيف الإنترنت مع بعض، وبيظهر العربي بس.</div>`;$('#out').innerHTML='<div class="msg">اكتب اسم فنان فوق 👆</div>'},
+async doFind(){const q=$('#q').value.trim();if(!q)return;$('#out').innerHTML='<div class="msg">⏳ بدور...</div>';const rs=await Promise.allSettled([appleSearch(q),deezerSearch(q,40),audius(`/tracks/search?query=${enc(q)}&limit=20`),archive(q)]);let all=[];rs.forEach(r=>{if(r.status==='fulfilled')all=all.concat(r.value)});const qArab=AR.test(q)||ARLOW.some(x=>x&&(x.includes(q.toLowerCase())||q.toLowerCase().includes(x)));const keep=all.filter(t=>t.src==='Archive'?AR.test(t.title+t.artist):(isArab(t)||(qArab&&t.src!=='Audius')));render(dedupe(keep),all.length?'مفيش نتائج عربي للبحث ده':'المصادر مش بترد دلوقتي')},
+async sites(){const S=[['Audiomack','https://audiomack.com/','https://audiomack.com/search?q=','أغاني مجانية من فنانين، بيفتح في الموقع'],['SoundCloud','https://soundcloud.com/','https://soundcloud.com/search?q=','بيفتح البحث في الموقع'],['Internet Archive','https://archive.org/details/audio','https://archive.org/search?query=','شغال جوه موقعنا (تاب أرشيف)'],['YouTube Music','https://music.youtube.com/','https://music.youtube.com/search?q=','بيفتح البحث في التطبيق/الموقع'],['Jamendo','https://www.jamendo.com/','https://www.jamendo.com/search?q=','موسيقى مرخصة مجانًا (الـAPI بتاعهم واقف دلوقتي)'],['Free Music Archive','https://freemusicarchive.org/','https://freemusicarchive.org/search?quicksearch=','موسيقى مجانية (مفيش API شغال)'],['Bandcamp','https://bandcamp.com/','https://bandcamp.com/search?q=','فنانين مستقلين، بيفتح في الموقع']];
+$('#ctl').innerHTML=`<div class="bar"><input id="sq" placeholder="اكتب اسم فنان أو أغنية..."></div><div class="note">المواقع دي مش بتدي مفاتيح API مجانية، فمش ممكن نشغّل أغانيها جوه موقعنا. الأزرار بتفتح البحث عندهم بالكلمة اللي تكتبها.</div>`;
+$('#out').innerHTML=S.map(s=>`<div class="site"><b>${s[0]}</b><small>${s[3]}</small><div class="sbtns"><a href="${s[1]}" target="_blank">فتح الموقع</a><a href="#" onclick="event.preventDefault();var q=document.getElementById('sq').value.trim();window.open('${s[2]}'+encodeURIComponent(q),'_blank')">بحث بالكلمة</a></div></div>`).join('')}
 };
-function dz(d){if(!d.data||!d.data.length)throw 0;return d.data.map(function(x){return{title:x.title_short||x.title,artist:x.artist.name,img:x.album.cover_medium,prev:x.preview,url:x.link,tag:'Deezer 30s'}})}
-function au2(d){if(!d.data||!d.data.length)throw 0;return d.data.filter(function(x){return x.is_streamable}).map(function(x){return{title:x.title,artist:x.user.name,img:x.artwork?x.artwork['480x480']:'',prev:'https://api.audius.co/v1/tracks/'+x.id+'/stream?app_name=elitefx',url:'https://audius.co'+x.permalink,tag:'Audius كامل',noapple:1}})}
-function firstOk(fs){return fs.reduce(function(p,f){return p.catch(f)},Promise.reject())}
-function load(){
- mode=1;list.innerHTML='<div class="msg">جاري التحميل...</div>';
- firstOk([SRC.apple,SRC.deezer]).then(render).catch(err);
-}
-function loadFree(){
- mode=2;list.innerHTML='<div class="msg">جاري التحميل...</div>';
- SRC.audius().then(render).catch(function(){list.innerHTML='<div class="msg">Audius مش شغال دلوقتي. جرب الترند.</div>'});
-}
-function search(t){
- mode=3;list.innerHTML='<div class="msg">جاري البحث في كل المصادر...</div>';
- var ps=[SRC.appleS(t),SRC.deezerS(t),SRC.audiusS(t)].map(function(p){return p.catch(function(){return[]})});
- Promise.all(ps).then(function(r){
-  var seen={},out=[],i=0,more=true;
-  while(more){more=false;r.forEach(function(a){if(i<a.length){more=true;var k=(a[i].title+a[i].artist).toLowerCase();if(!seen[k]){seen[k]=1;out.push(a[i])}}});i++}
-  render(out);
- });
-}
-function setTab(n){document.getElementById('b1').className=n==1?'on':'';document.getElementById('b2').className=n==2?'on':''}
-document.getElementById('b1').onclick=function(){setTab(1);document.getElementById('q').value='';load()};
-document.getElementById('b2').onclick=function(){setTab(2);document.getElementById('q').value='';loadFree()};
-document.getElementById('q').addEventListener('keydown',function(e){if(e.key==='Enter'){var t=this.value.trim();if(t){setTab(0);search(t);this.blur()}else{setTab(1);load()}}});
-document.getElementById('c').onchange=function(){var t=document.getElementById('q').value.trim();if(t)search(t);else if(mode==2)loadFree();else load()};
-list.addEventListener('click',function(e){
- var b=e.target.closest('button[data-p]');if(!b)return;
- var i=+b.getAttribute('data-p'),s=songs[i];
- if(!s.prev){alert('مفيش مقطع معاينة للأغنية دي، افتحها من الأزرار');return}
- if(cur===i&&!au.paused){au.pause();return}
- if(cur!==i){au.src=s.prev;cur=i;document.getElementById('pt').textContent=s.title+' - '+s.artist}
- au.play().catch(function(){});
-});
-function sync(){
- var pl=!au.paused;document.getElementById('pp').textContent=pl?'⏸':'▶';
- document.getElementById('player').style.display=cur===null?'none':'flex';
- [].forEach.call(document.querySelectorAll('.item'),function(el){el.className='item'+(pl&&+el.getAttribute('data-i')===cur?' playing':'');var b=el.querySelector('button');b.textContent=(pl&&+el.getAttribute('data-i')===cur)?'⏸':'▶'});
-}
-au.onplay=au.onpause=au.onended=sync;
-au.ontimeupdate=function(){document.getElementById('prog').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'};
-document.getElementById('pp').onclick=function(){au.paused?au.play():au.pause()};
-load();
-</script>
-</body>
-</html>
+const H=decodeURIComponent(location.hash.slice(1)).split(':');
+go(H[0]||'trend').then(()=>{if(H[0]==='find'&&H[1]){$('#q').value=H[1];V.doFind()}if(H[0]==='art'&&H[1])V.artist(H[1])});
+</script></body></html>
